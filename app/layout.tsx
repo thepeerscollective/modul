@@ -3,6 +3,7 @@ import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './globals.css';
+import { LANG_BOOT } from '@/components/Lang';
 import { Footer, Header, Reveal } from '@/components/chrome';
 import { BASE } from '@/lib/base';
 
@@ -18,6 +19,7 @@ export const viewport: Viewport = { themeColor: '#EFECE4', width: 'device-width'
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pl">
+      <head><script dangerouslySetInnerHTML={{ __html: LANG_BOOT }} /></head>
       <body>
         <a className="skip" href="#main">Przejdź do treści</a>
         <Header />

@@ -1,4 +1,5 @@
 'use client';
+import Lang from '@/components/Lang';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { href, ADDRESS, PHONE, MAIL } from '@/lib/base';
@@ -19,6 +20,7 @@ export function Header() {
       <div className="wrap">
         <a className="logo" href={href('/')} aria-label="Moduł, strona główna"><b>Moduł</b><span className="m grey" style={{ fontSize: 10 }}>Pracownia wnętrz · katalog 1962–2026</span></a>
         <nav aria-label="Główna"><ul>{NAV.map(([n, l, h]) => <li key={h}><a href={href(h)} aria-current={path.startsWith(h) ? 'page' : undefined}><i>{n}</i>{l}</a></li>)}</ul></nav>
+        <Lang />
         <a className="btn b-ink" href={href('/kupon/')}>Zamów projekt</a>
         <button className="burger" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Zamknij' : 'Menu'}</button>
       </div>
