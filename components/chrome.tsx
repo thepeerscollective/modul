@@ -35,7 +35,7 @@ export function Footer() {
           <ul><li><a href={href('/pracownia/')}>Pracownia</a></li><li><a href={href('/kupon/')}>Kupon</a></li><li><a href={href('/#pokoj')}>Złóż pokój</a></li></ul>
           <ul><li><a href="https://www.instagram.com/" rel="noopener">Instagram</a></li><li><a href="https://www.pinterest.com/" rel="noopener">Pinterest</a></li><li><a href={href('/kupon/#rodo')}>Polityka prywatności</a></li></ul>
         </div>
-        <p className="m" style={{ marginTop: 'clamp(28px,5vh,48px)', fontSize: 10 }}>Wszystkie rysunki w katalogu są rysunkami pracowni · projektujemy w skali 1:50 · projekt koncepcyjny</p>
+        <div className="fbar m"><span>© 2026 Moduł · pracownia wnętrz</span><span>Rysunki pracowni · skala 1:50</span><span>Projekt koncepcyjny · peers</span></div>
       </div>
     </footer>
   );

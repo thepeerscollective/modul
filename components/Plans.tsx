@@ -21,18 +21,18 @@ const ROOMS: { n: string; t: string; items: Item[]; room: [number, number, numbe
 
 /** Click any element of a drawing to read its catalogue card. */
 export default function Plans() {
-  const [sel, setSel] = useState<{ r: number; k: string }>({ r: 0, k: 'K-366' });
-  const it = ROOMS[sel.r].items.find(i => i.k === sel.k)!;
+  const [sel, setSel] = useState<{ r: number; k: string } | null>(null);
+  const it = sel ? ROOMS[sel.r].items.find(i => i.k === sel.k)! : null;
   return (
     <>
       <div className="grid3">{ROOMS.map((r, i) => (
         <figure key={r.t} className="plans-svg" style={{ display: "grid", gap: 6 }}>
           <div style={{ display: 'flex', gap: 12, alignItems: 'baseline', borderTop: '1.5px solid var(--ink)', paddingTop: 8 }}><span className="m or">{r.n}</span><h3>{r.t}</h3></div>
-          <Iso items={r.items.filter(x => !(i === 1 && x.k === 'K-611'))} room={r.room} active={sel.r === i ? sel.k : null} onPick={k => setSel({ r: i, k })} title={`${r.n}: ${r.t}`} />
+          <Iso items={r.items.filter(x => !(i === 1 && x.k === 'K-611'))} room={r.room} active={sel && sel.r === i ? sel.k : null} onPick={k => setSel({ r: i, k })} title={`${r.n}: ${r.t}`} />
         </figure>
       ))}</div>
       <div className="row" style={{ justifyContent: 'space-between', borderTop: '1px solid var(--ink)', borderBottom: '1px solid var(--ink)', padding: '12px 0', marginTop: 12 }} aria-live="polite">
-        <span className="m or">Karta {it.k}</span><b style={{ fontWeight: 700, fontSize: 20 }}>{it.name}</b><span className="m">{it.w}×{it.d}×{it.h} cm</span><span className="m" style={{ fontSize: 14 }}>{it.price ? zl(it.price) : 'w cenie zabudowy'}</span>
+        {it ? <><span className="m or">Karta {it.k}</span><b style={{ fontWeight: 700, fontSize: 20 }}>{it.name}</b><span className="m">{it.w}×{it.d}×{it.h} cm</span><span className="m" style={{ fontSize: 14 }}>{it.price ? zl(it.price) : 'w cenie zabudowy'}</span></> : <><span className="m grey">Karta —</span><b style={{ fontWeight: 700, fontSize: 20, opacity: .3 }}>kliknij mebel na rysunku</b><span /></>}
       </div>
       <p className="m grey" style={{ marginTop: 8, fontSize: 10 }}>Kliknij element rysunku, żeby zobaczyć jego kartę katalogową</p>
     </>

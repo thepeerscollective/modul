@@ -7,7 +7,7 @@ import Cutout from './Cutout';
 
 /** Tick catalogue items: the drawing builds, the price adds up, and you can print the room as a 1:50 cut-out. */
 export default function Configurator() {
-  const [on, setOn] = useState<Record<string, boolean>>({ 'K-101': true, 'K-204': true, 'K-311': true, 'K-366': true, 'K-412': false, 'K-520': true });
+  const [on, setOn] = useState<Record<string, boolean>>({});
   const chosen = ITEMS.filter(i => on[i.k]);
   const ghosts = ITEMS.filter(i => !on[i.k]);
   const total = chosen.reduce((s, i) => s + i.price, 0);
@@ -22,11 +22,11 @@ export default function Configurator() {
           </label></li>
         ))}</ul>
         <div className="total" aria-live="polite"><span style={{ fontWeight: 700, fontSize: 20 }}>Twój pokój</span><b>{zl(total)}</b></div>
-        <p className="m grey" style={{ fontSize: 10, marginTop: 4 }}>{zl(total)} za meble · projekt (zestaw B) liczymy osobno</p>
+        <p className="m grey" style={{ fontSize: 10, marginTop: 4 }}>{chosen.length ? `${zl(total)} za meble · projekt liczymy osobno` : 'Zaznacz pozycje z listy, a rysunek obok zacznie się budować'}</p>
       </div>
       <div className="draw">
         <Iso items={chosen} ghosts={ghosts} title="Twój pokój, rysunek budowany z zaznaczonych pozycji" />
-        <p className="fig">Rys. 2 — Twój pokój, 4,0 × 3,4 m{ghosts.length ? ` · ${ghosts.map(g => g.k).join(', ')}: nie wybrane (linia przerywana)` : ''}</p>
+        <p className="fig">Rys. 2 — Twój pokój, 4,0 × 3,4 m{!chosen.length ? ' · pusty pokój, kontury pokazują, gdzie stanie każdy mebel' : ghosts.length ? ` · ${ghosts.map(g => g.k).join(', ')}: nie wybrane (linia przerywana)` : ''}</p>
       </div>
       <div className="sheet">
         <span className="m">Arkusz A4 · 1:50</span>

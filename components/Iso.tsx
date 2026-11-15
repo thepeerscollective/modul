@@ -21,7 +21,7 @@ export default function Iso({ items, ghosts = [], room = [400, 340, 260], scale 
       case 'rug': return [{ x, y, z: 0, w, d, h: 1, c: 'wood' }];
       case 'lamp': return [{ x: x + w / 2 - 3, y: y + d / 2 - 3, z: 0, w: 6, d: 6, h: h - 34, c: 'ink' }, { x, y, z: h - 36, w, d, h: 30, c }];
       case 'chair': return [{ x, y, z: 0, w, d, h: 30, c }, { x, y: y + d - 14, z: 30, w, d: 14, h: h - 10, c }];
-      case 'sofa': return [{ x, y, z: 0, w, d, h: 42, c }, { x, y, z: 42, w, d: 22, h: h - 42, c }, { x, y: y + 22, z: 42, w: 18, d: d - 22, h: 18, c }, { x: x + w - 18, y: y + 22, z: 42, w: 18, d: d - 22, h: 18, c }];
+      case 'sofa': return [{ x, y, z: 0, w, d, h: 42, c }, { x, y, z: 42, w: 18, d: d - 22, h: 18, c }, { x: x + w - 18, y, z: 42, w: 18, d: d - 22, h: 18, c }, { x, y: y + d - 22, z: 42, w, d: 22, h: h - 42, c }]; // back against the wall, seat facing the room
       case 'shelf': {
         const out: Box[] = []; const cols = 4, rows = 4, cw = w / cols, rh = h / rows;
         for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) out.push({ x: x + i * cw, y, z: j * rh, w: cw, d, h: rh, c: (i + j * 3) % 5 === 1 ? 'orange' : (i + j) % 4 === 2 ? 'white' : 'ink' });
