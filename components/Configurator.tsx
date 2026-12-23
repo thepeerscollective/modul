@@ -21,18 +21,18 @@ export default function Configurator() {
             <span className="pr">{zl(i.price)}<small>{i.w}×{i.d}{i.kind === 'rug' ? '' : `×${i.h}`} cm</small></span>
           </label></li>
         ))}</ul>
-        <div className="total" aria-live="polite"><span style={{ fontWeight: 700, fontSize: 20 }}>Twój pokój</span><b>{zl(total)}</b></div>
-        <p className="m grey" style={{ fontSize: 10, marginTop: 4 }}>{chosen.length ? `${zl(total)} za meble · projekt liczymy osobno` : 'Zaznacz pozycje z listy, a rysunek obok zacznie się budować'}</p>
+        <div className="total" aria-live="polite"><span style={{ fontFamily: 'var(--serif)', fontSize: 22 }}>Twój pokój</span><b>{zl(total)}</b></div>
+        <p className="grey" style={{ fontSize: 14, marginTop: 4 }}>{chosen.length ? 'to cena mebli, projekt liczymy osobno' : 'zaznacz meble z listy, a rysunek obok zacznie się budować'}</p>
       </div>
       <div className="draw">
         <Iso items={chosen} ghosts={ghosts} title="Twój pokój, rysunek budowany z zaznaczonych pozycji" />
-        <p className="fig">Rys. 2 — Twój pokój, 4,0 × 3,4 m{!chosen.length ? ' · pusty pokój, kontury pokazują, gdzie stanie każdy mebel' : ghosts.length ? ` · ${ghosts.map(g => g.k).join(', ')}: nie wybrane (linia przerywana)` : ''}</p>
+        <p className="fig">{!chosen.length ? 'pusty pokój 4,0 × 3,4 m, kontury pokazują, gdzie stanie każdy mebel' : ghosts.length ? 'linią przerywaną to, czego jeszcze nie wybrano' : 'cały pokój, 4,0 × 3,4 m'}</p>
       </div>
       <div className="sheet">
-        <span className="m">Arkusz A4 · 1:50</span>
+        <span className="hand">arkusz A4, skala 1:50</span>
         <Cutout items={chosen} />
         <button className="btn b-or" onClick={() => window.print()} style={{ justifyContent: 'center' }}>Drukuj wycinankę (PDF)</button>
-        <p className="m grey" style={{ fontSize: 9, lineHeight: 1.5 }}>W oknie druku wybierz „Zapisz jako PDF” albo drukarkę. Skala 100%.</p>
+        <p className="grey" style={{ fontSize: 13, lineHeight: 1.45 }}>W oknie druku wybierz „Zapisz jako PDF” albo drukarkę. Skala 100%.</p>
       </div>
       <div id="cutout" style={{ display: 'none' }} aria-hidden><Cutout items={chosen} /></div>
     </div>

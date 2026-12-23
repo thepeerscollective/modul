@@ -12,7 +12,7 @@ export default function Cutout({ items }: { items: Item[] }) {
     const bw = flat ? w : h + w + h, bh = flat ? d : 2 * d + 2 * h;
     if (x + bw + 10 > 198) { x = 12; y += rowH + 12; rowH = 0; }
     const ox = x + (flat ? 0 : h), oy = y + (flat ? 0 : d + h);
-    const fill = it.color === 'orange' ? '#F2A27F' : it.color === 'ink' ? '#9A9790' : it.color === 'grey' ? '#C9C6BF' : it.color === 'wood' ? '#E6DCC8' : '#FFFFFF';
+    const fill = it.color === 'orange' ? '#EDB8B0' : it.color === 'ink' ? '#B98394' : it.color === 'grey' ? '#C9C58F' : it.color === 'wood' ? '#E9D3A2' : '#FFFFFF';
     const R = (rx: number, ry: number, rw: number, rh: number, key: string) => <rect key={key} x={rx} y={ry} width={rw} height={rh} fill={fill} stroke="#111" strokeWidth=".25" strokeDasharray={key === 'base' ? undefined : '1.2 .8'} />;
     const T = (pts: string, key: string) => <polygon key={key} points={pts} fill="#fff" stroke="#111" strokeWidth=".2" />;
     nets.push(
@@ -38,11 +38,11 @@ export default function Cutout({ items }: { items: Item[] }) {
     <svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-label="Wycinanka A4 w skali 1:50">
       <rect width="210" height="297" fill="#fff" />
       <text x="12" y="16" fontSize="7" fontWeight="700" fontFamily="Instrument Sans Variable, sans-serif" letterSpacing="-.3">Moduł</text>
-      <text x="12" y="23" fontSize="2.6" fontFamily="IBM Plex Mono, monospace">WYCINANKA · ARKUSZ A4 · SKALA 1:50 · TNIJ CIĄGŁE, ZAGINAJ PRZERYWANE, KLEJ ZAKŁADKI</text>
+      <text x="12" y="23" fontSize="2.6" fontFamily="Bricolage Grotesque Variable, sans-serif">Wycinanka, arkusz A4, skala 1:50. Tnij linie ciągłe, zaginaj przerywane, klej zakładki.</text>
       <line x1="12" y1="26" x2="198" y2="26" stroke="#111" strokeWidth=".3" />
       {nets}
       {items.length === 0 && <text x="105" y="150" textAnchor="middle" fontSize="4" fontFamily="IBM Plex Mono, monospace">ZAZNACZ POZYCJE, ŻEBY JE WYCIĄĆ</text>}
-      <text x="12" y="288" fontSize="2.4" fontFamily="IBM Plex Mono, monospace">BRYŁY UPROSZCZONE · 1 CM MEBLA = 0,2 MM PAPIERU · PRACOWNIA MODUŁ, UL. JÓZEFIŃSKA 14, KRAKÓW</text>
+      <text x="12" y="288" fontSize="2.4" fontFamily="Bricolage Grotesque Variable, sans-serif">Bryły uproszczone, 1 cm mebla to 0,2 mm papieru. Pracownia Moduł, ul. Józefińska 14, Kraków.</text>
     </svg>
   );
 }

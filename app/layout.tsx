@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/instrument-sans/index.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/young-serif/400';
+import '@fontsource/mynerve/400';
+import '@fontsource/limelight/400';
+import '@fontsource-variable/bricolage-grotesque';
 import './globals.css';
-import { LANG_BOOT } from '@/components/Lang';
-import { Footer, Header, Reveal } from '@/components/chrome';
-import { BASE } from '@/lib/base';
+import { Footer, Header } from '@/components/chrome';
+import { BASE, LANG_BOOT } from '@/lib/base';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepeerscollective.com'),
-  title: { default: 'Moduł · pracownia wnętrz, Kraków', template: '%s · Moduł' },
-  description: 'Projektujemy mieszkania jak meble z dobrego katalogu: z numerem, wymiarem, ceną i rysunkiem, który rozumiesz bez architekta.',
+  title: { default: 'Moduł, pracownia wnętrz w Krakowie', template: '%s, Moduł' },
+  description: 'Pracownia wnętrz z Krakowa. Każde mieszkanie zaczynamy od kolażu tkanin, płytek i jednego mebla z duszą, potem rysujemy je kredkami i budujemy.',
   icons: { icon: `${BASE}/favicon.svg` },
-  openGraph: { title: 'Moduł · wnętrza z katalogu', description: 'Wybierasz zestaw, dostosowujemy go do Twoich metrów.', images: [`${BASE}/img/r01.webp`] },
+  openGraph: { title: 'Moduł, mieszkania, które zaczynają się od kolażu', description: 'Kolaż, rysunek kredkami, gotowe mieszkanie.', images: [`${BASE}/img/h-room.webp`] },
 };
-export const viewport: Viewport = { themeColor: '#EFECE4', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#EBCFC6', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -25,7 +25,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <Reveal />
       </body>
     </html>
   );

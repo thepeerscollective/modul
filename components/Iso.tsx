@@ -2,8 +2,8 @@ import type { Item } from '@/lib/data';
 
 const C = Math.cos(Math.PI / 6), S = Math.sin(Math.PI / 6);
 const PAL: Record<string, [string, string, string]> = {
-  ink: ['#3A3A3A', '#232323', '#111111'], orange: ['#F07A4B', '#E2541F', '#B8401A'], white: ['#FBFAF6', '#E6E2D8', '#CFCABE'],
-  grey: ['#8E8B84', '#6B675F', '#55524C'], wood: ['#D9CBB2', '#C7B595', '#B09E7E'],
+  ink: ['#7A3A50', '#5A2638', '#421A29'], orange: ['#E9A9A0', '#D88A80', '#BF6E66'], white: ['#FBF4EC', '#EADCCF', '#D8C6B6'],
+  grey: ['#9A9552', '#7C773F', '#625E30'], wood: ['#E0C27C', '#C9A55C', '#AD8A43'],
 };
 type Box = { x: number; y: number; z: number; w: number; d: number; h: number; c: keyof typeof PAL | string };
 
@@ -36,7 +36,7 @@ export default function Iso({ items, ghosts = [], room = [400, 340, 260], scale 
     const top = [p(x, y, z + h), p(x + w, y, z + h), p(x + w, y + d, z + h), p(x, y + d, z + h)];
     const left = [p(x, y + d, z), p(x + w, y + d, z), p(x + w, y + d, z + h), p(x, y + d, z + h)];
     const right = [p(x + w, y, z), p(x + w, y + d, z), p(x + w, y + d, z + h), p(x + w, y, z + h)];
-    const st = { stroke: hot ? '#E2541F' : '#111', strokeWidth: hot ? 2 : .9, strokeDasharray: dashed ? '4 3' : undefined, strokeLinejoin: 'round' as const };
+    const st = { stroke: hot ? '#B5372B' : '#4A1F2E', strokeWidth: hot ? 2 : .9, strokeDasharray: dashed ? '4 3' : undefined, strokeLinejoin: 'round' as const };
     return (
       <g key={k}>
         <polygon points={pts(left)} fill={dashed ? 'none' : pal[1]} {...st} />
@@ -48,15 +48,15 @@ export default function Iso({ items, ghosts = [], room = [400, 340, 260], scale 
   const order = (a: Item, b: Item) => (a.kind === 'rug' ? -1 : b.kind === 'rug' ? 1 : 0) || (a.x + a.w / 2 + a.y + a.d / 2) - (b.x + b.w / 2 + b.y + b.d / 2);
   const all = [...ghosts.map(g => ({ g: true, it: g })), ...items.map(it => ({ g: false, it }))].sort((a, b) => order(a.it, b.it));
   const grid: React.ReactNode[] = [];
-  for (let i = 50; i < W; i += 50) grid.push(<line key={'gx' + i} x1={p(i, 0, 0)[0]} y1={p(i, 0, 0)[1]} x2={p(i, D, 0)[0]} y2={p(i, D, 0)[1]} stroke="#BDB8AC" strokeWidth=".6" />);
-  for (let j = 50; j < D; j += 50) grid.push(<line key={'gy' + j} x1={p(0, j, 0)[0]} y1={p(0, j, 0)[1]} x2={p(W, j, 0)[0]} y2={p(W, j, 0)[1]} stroke="#BDB8AC" strokeWidth=".6" />);
+  for (let i = 50; i < W; i += 50) grid.push(<line key={'gx' + i} x1={p(i, 0, 0)[0]} y1={p(i, 0, 0)[1]} x2={p(i, D, 0)[0]} y2={p(i, D, 0)[1]} stroke="#D9B9AE" strokeWidth=".6" />);
+  for (let j = 50; j < D; j += 50) grid.push(<line key={'gy' + j} x1={p(0, j, 0)[0]} y1={p(0, j, 0)[1]} x2={p(W, j, 0)[0]} y2={p(W, j, 0)[1]} stroke="#D9B9AE" strokeWidth=".6" />);
 
   return (
     <svg viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`} className={className} role="img" aria-label={title ?? 'Rysunek aksonometryczny pokoju'}>
-      <polygon points={pts([p(0, 0, 0), p(W, 0, 0), p(W, 0, H), p(0, 0, H)])} fill="#F8F6F1" stroke="#111" strokeWidth="1.2" />
-      <polygon points={pts([p(0, 0, 0), p(0, D, 0), p(0, D, H), p(0, 0, H)])} fill="#EFECE4" stroke="#111" strokeWidth="1.2" />
-      <polygon points={pts([p(W * .55, 0, 90), p(W * .85, 0, 90), p(W * .85, 0, 230), p(W * .55, 0, 230)])} fill="#DDE6EA" stroke="#111" strokeWidth="1" />
-      <polygon points={pts([p(0, 0, 0), p(W, 0, 0), p(W, D, 0), p(0, D, 0)])} fill="#F8F6F1" stroke="#111" strokeWidth="1.2" />
+      <polygon points={pts([p(0, 0, 0), p(W, 0, 0), p(W, 0, H), p(0, 0, H)])} fill="#F2D9D0" stroke="#4A1F2E" strokeWidth="1.2" />
+      <polygon points={pts([p(0, 0, 0), p(0, D, 0), p(0, D, H), p(0, 0, H)])} fill="#E6C4BA" stroke="#4A1F2E" strokeWidth="1.2" />
+      <polygon points={pts([p(W * .55, 0, 90), p(W * .85, 0, 90), p(W * .85, 0, 230), p(W * .55, 0, 230)])} fill="#E8E2C9" stroke="#4A1F2E" strokeWidth="1" />
+      <polygon points={pts([p(0, 0, 0), p(W, 0, 0), p(W, D, 0), p(0, D, 0)])} fill="#F6E9E0" stroke="#4A1F2E" strokeWidth="1.2" />
       {grid}
       {all.map(({ g, it }) => (
         <g key={it.k + (g ? 'g' : '')} onClick={onPick ? () => onPick(it.k) : undefined} style={onPick ? { cursor: 'pointer' } : undefined} className={g ? 'ghost' : 'solid'}>
@@ -64,7 +64,7 @@ export default function Iso({ items, ghosts = [], room = [400, 340, 260], scale 
         </g>
       ))}
       {label && items.filter(i => i.kind !== 'rug').map((it, n) => { const [x, y] = p(it.x + it.w, it.y, it.h); return (
-        <g key={'l' + it.k} transform={`translate(${x + 8},${y - 10})`}><circle r="9" fill="#E2541F" /><text textAnchor="middle" dy="3.5" fontSize="9" fontFamily="IBM Plex Mono, monospace" fill="#fff">{String(n + 1).padStart(2, '0')}</text></g>); })}
+        <g key={'l' + it.k} transform={`translate(${x + 8},${y - 10})`}><circle r="9" fill="#B5372B" /><text textAnchor="middle" dy="3.5" fontSize="9" fontFamily="Bricolage Grotesque Variable, sans-serif" fill="#fff">{String(n + 1).padStart(2, '0')}</text></g>); })}
     </svg>
   );
 }

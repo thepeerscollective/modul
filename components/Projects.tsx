@@ -4,20 +4,23 @@ import { href, zl } from '@/lib/base';
 import { PROJECTS } from '@/lib/data';
 import { Img } from './ui';
 
-const F: [string, string][] = [['all', 'Wszystkie'], ['kawalerka', 'Kawalerki'], ['mieszkanie', '2–3 pokoje'], ['loft', 'Lofty'], ['dom', 'Domy'], ['A', 'Zestaw A'], ['B', 'Zestaw B'], ['C', 'Zestaw C']];
+const F: [string, string][] = [['kawalerka', 'Kawalerki'], ['mieszkanie', '2–3 pokoje'], ['loft', 'Lofty'], ['dom', 'Domy'], ['A', 'Zestaw A'], ['B', 'Zestaw B'], ['C', 'Zestaw C']];
+const AR = ['4/5', '1/1', '3/4', '5/4', '4/5', '3/4', '1/1', '4/5', '5/4'];
+/** All nine projects hung on the wall. Nothing is filtered until you pick. */
 export default function Projects() {
-  const [f, setF] = useState('all');
-  const list = PROJECTS.filter(p => f === 'all' || p.type === f || p.set === f);
+  const [f, setF] = useState<string | null>(null);
+  const ok = (p: (typeof PROJECTS)[number]) => !f || p.type === f || p.set === f;
+  const n = PROJECTS.filter(ok).length;
   return (
     <>
-      <div className="row" style={{ marginBottom: 'clamp(14px,3vh,28px)', gap: 8 }} role="group" aria-label="Filtr">{F.map(([k, l]) => <button key={k} className={`btn ${f === k ? 'b-ink' : 'b-ln'}`} style={{ padding: '9px 14px', fontSize: 14 }} aria-pressed={f === k} onClick={() => setF(k)}>{l}</button>)}<span className="m grey" style={{ marginLeft: 'auto' }} aria-live="polite">{list.length} pozycji</span></div>
-      <div className="grid3">{list.map(p => (
-        <a className="card" key={p.id} href={href(`/realizacje/${p.id.toLowerCase()}/`)}>
-          <div className="top"><span className="m or">Nr kat. {p.id}</span><span className="m">Zestaw {p.set}</span></div>
-          <Img n={p.img} alt={p.name} />
-          <p className="fig">Fig. {p.img.toUpperCase()} — {p.name.toLowerCase()}</p>
-          <h3>{p.name}</h3>
-          <div className="facts"><span><span className="m">Metraż</span><b>{p.m2} m²</b></span><span><span className="m">Budżet</span><b>{zl(p.budget)}</b></span><span><span className="m">Czas</span><b>12 tyg.</b></span></div>
+      <div className="row" style={{ marginBottom: 'clamp(22px,4vh,40px)', gap: 8 }} role="group" aria-label="Filtr">
+        {F.map(([k, l]) => <button key={k} className={`btn ${f === k ? 'b-or' : 'b-ln'}`} style={{ padding: '9px 16px', fontSize: 14.5 }} aria-pressed={f === k} onClick={() => setF(f === k ? null : k)}>{l}</button>)}
+        <span className="hand" style={{ marginLeft: 'auto', color: 'var(--cream)' }} aria-live="polite">{f ? `pasuje ${n} z 9` : 'wszystkie 9'}</span>
+      </div>
+      <div className="hang hang-all">{PROJECTS.map((p, i) => (
+        <a key={p.id} href={href(`/realizacje/${p.id.toLowerCase()}/`)} className={ok(p) ? '' : 'off'} aria-hidden={!ok(p)} tabIndex={ok(p) ? 0 : -1} style={{ gridColumn: `span 4`, marginTop: `${[0, 48, 16, 24, 0, 56, 8, 40, 0][i]}px` }}>
+          <span className="frame" style={{ ['--ar' as string]: AR[i] } as React.CSSProperties}><Img n={p.img} alt={p.name} /></span>
+          <span className="tag2"><b>{p.name}</b><span>{`${p.m2} m², ${p.rooms}, zestaw ${p.set}, ${zl(p.budget)}`}</span></span>
         </a>
       ))}</div>
     </>
