@@ -28,12 +28,12 @@ export default function Home() {
 
       <section className="sec wall">
         <div className="wrap">
-          <div className="head"><h2>Na ścianie</h2><p className="lead">Dziewięć mieszkań w Krakowie, od kawalerki w Nowej Hucie po dom w Woli Justowskiej. Każde zaczęło się od kolażu.</p></div>
+          <div className="head"><h2>Na ścianie</h2><p className="lead">Jedenaście mieszkań w Krakowie, od kawalerki w Nowej Hucie po dom w Woli Justowskiej. Każde zaczęło się od kolażu.</p></div>
           <div className="hang">{HANG.map(([id, col, mt, ar]) => {
             const p = PROJECTS.find(x => x.id === id)!;
             return (
               <a key={id} href={href(`/realizacje/${id.toLowerCase()}/`)} style={{ gridColumn: col, marginTop: mt }}>
-                <span className="frame" style={{ ['--ar' as string]: ar } as React.CSSProperties}><Img n={p.img} alt={p.name} /></span>
+                <span className="frame" style={{ ['--ar' as string]: ar } as React.CSSProperties}><Img n={p.img} alt={p.alt} /></span>
                 <span className="tag2"><b>{p.name}</b><span>{`${p.m2} m², zestaw ${p.set}, ${zl(p.budget)}`}</span></span>
               </a>
             );

@@ -7,15 +7,15 @@ import Iso from './Iso';
 const ROOMS: { n: string; t: string; items: Item[]; room: [number, number, number] }[] = [
   { n: 'Rys. 1', t: 'Salon', items: ITEMS, room: [400, 340, 260] },
   { n: 'Rys. 2', t: 'Kuchnia', room: [300, 260, 260], items: [
-    { k: 'K-610', name: 'Zabudowa kuchenna, fornir dąb', price: 34000, w: 260, d: 60, h: 90, x: 20, y: 0, color: 'wood' },
+    { k: 'K-610', name: 'Zabudowa kuchenna z zasłonami', price: 34000, w: 260, d: 60, h: 90, x: 20, y: 0, color: 'wood' },
     { k: 'K-611', name: 'Szafki górne', price: 0, w: 260, d: 35, h: 70, x: 20, y: 0, color: 'white' },
-    { k: 'K-640', name: 'Stół okrągły, dąb', price: 3200, w: 100, d: 100, h: 75, x: 120, y: 140, color: 'wood' },
+    { k: 'K-640', name: 'Stół okrągły, trawertyn', price: 3200, w: 100, d: 100, h: 75, x: 120, y: 140, color: 'wood' },
     { k: 'K-412', name: 'Lampa nad stołem', price: 420, w: 45, d: 45, h: 200, x: 150, y: 170, color: 'orange', kind: 'lamp' },
   ] },
   { n: 'Rys. 3', t: 'Sypialnia', room: [320, 300, 260], items: [
-    { k: 'K-701', name: 'Łóżko 160, len', price: 4800, w: 160, d: 200, h: 45, x: 80, y: 40, color: 'white' },
+    { k: 'K-701', name: 'Łóżko 160, aksamit', price: 4800, w: 160, d: 200, h: 45, x: 80, y: 40, color: 'white' },
     { k: 'K-702', name: 'Szafa na wymiar', price: 7600, w: 40, d: 260, h: 240, x: 0, y: 20, color: 'ink' },
-    { k: 'K-366', name: 'Fotel 366, oranż', price: 2800, w: 70, d: 70, h: 55, x: 250, y: 200, color: 'orange', kind: 'chair' },
+    { k: 'K-366', name: 'Fotel 366, koniakowa skóra', price: 2800, w: 70, d: 70, h: 55, x: 250, y: 200, color: 'orange', kind: 'chair' },
   ] },
 ];
 

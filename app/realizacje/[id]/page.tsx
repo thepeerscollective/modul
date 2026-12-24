@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { href, zl } from '@/lib/base';
-import { BOUGHT, PROJECTS, SETS, project } from '@/lib/data';
+import { BUY, PROJECTS, SETS, project } from '@/lib/data';
 import { Img } from '@/components/ui';
 import Plans from '@/components/Plans';
 
@@ -10,8 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params; const p = project(id);
   const set = SETS.find(s => s.l === p.set)!;
-  const k = p.budget / 148000;
-  const bought = BOUGHT.map(([a, b, c, v, im]) => [a, b, c, Math.round((v * k) / 10) * 10, im] as const);
+  const bought = BUY[p.id];
   const sum = bought.reduce((s, b) => s + b[3], 0);
   const i = PROJECTS.indexOf(p); const next = PROJECTS[(i + 1) % PROJECTS.length];
   return (
@@ -25,11 +24,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <dl className="facts">
               <dt>Metraż</dt><dd>{`${p.m2} m²`}</dd><dt>Pokoje</dt><dd>{p.rooms}</dd>
               <dt>Zestaw</dt><dd>{`${set.l}, ${set.name.toLowerCase()}`}</dd><dt>Budżet</dt><dd>{zl(p.budget)}</dd>
-              <dt>Czas</dt><dd>12 tygodni</dd><dt>Rok</dt><dd>{p.year}</dd>
+              <dt>Czas</dt><dd>{`${p.weeks} tygodni`}</dd><dt>Rok</dt><dd>{p.year}</dd>
             </dl>
             <div className="row" style={{ marginTop: 24 }}><a className="btn b-ink" href={href(`/kupon/?zestaw=${p.set}&m2=${p.m2}`)}>Chcę podobne u siebie</a></div>
           </div>
-          <span className="frame" style={{ ['--ar' as string]: '4/5' } as React.CSSProperties}><Img n={p.img} alt={p.name} eager /></span>
+          <span className="frame" style={{ ['--ar' as string]: '4/5' } as React.CSSProperties}><Img n={p.img} alt={p.alt} eager /></span>
         </div>
       </section>
 

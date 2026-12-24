@@ -3,10 +3,10 @@ import { Img } from '@/components/ui';
 import Gantt from '@/components/Gantt';
 export const metadata: Metadata = { title: 'Proces', description: 'Od kuponu do kluczy w 14 tygodni: kolaż, rysunek kredkami, lista zakupów, budowa.' };
 const ST: [string, string, string, string][] = [
-  ['Rozmowa', 'Wypełniasz kupon albo dzwonisz. Oddzwaniamy w ciągu doby i przez 20 minut rozmawiamy o budżecie i terminie.', 'pr01', 'kupon wypełniany długopisem na różowym obrusie'],
-  ['Pomiar', 'Przyjeżdżamy we dwie z dalmierzem, aparatem i kawą. Mierzymy wszystko, łącznie z wysokością parapetów.', 'pr02', 'dalmierz przy starej ścianie ze sztukaterią'],
-  ['Kolaż i rysunek', 'Rozkładamy tkaniny i płytki, wybieramy jeden mebel z duszą. Potem rysujemy kredkami każdy pokój w dwóch wariantach.', 'pr03', 'rysunek pokoju kredkami na stole, obok próbki aksamitu i mozaiki'],
-  ['Lista zakupów', 'Dostajesz listę wszystkiego, co trzeba kupić: z wymiarem, ceną i linkiem. Albo kupujemy za Ciebie.', 'pr04', 'wydrukowana lista zakupów z próbkami tkanin i płytek'],
+  ['Rozmowa', 'Wypełniasz kupon albo dzwonisz. Oddzwaniamy w ciągu doby i przez 20 minut rozmawiamy o budżecie i terminie.', 'pr01', 'kupon wypełniany piórem na bordowym aksamicie, obok herbata w porcelanie'],
+  ['Pomiar', 'Przyjeżdżamy we dwoje z dalmierzem, aparatem i kawą. Mierzymy wszystko, łącznie z wysokością parapetów.', 'pr02', 'dalmierz przy starej ścianie z łuszczącą się brzoskwiniową farbą'],
+  ['Kolaż i rysunek', 'Rozkładamy tkaniny i płytki, wybieramy jeden mebel z duszą. Potem rysujemy kredkami każdy pokój w dwóch wariantach.', 'pr03', 'rysunek czerwonej sypialni kredkami, obok próbki aksamitu i płytek'],
+  ['Lista zakupów', 'Dostajesz listę wszystkiego, co trzeba kupić: z wymiarem, ceną i linkiem. Albo kupujemy za Ciebie.', 'pr04', 'lista zakupów zasypana próbkami marmuru, płytek i tkanin'],
 ];
 export default function Page() {
   return (
