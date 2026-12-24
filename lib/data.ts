@@ -133,6 +133,12 @@ export const BUY: Record<string, [string, string, string, number, string][]> = {
   ],
 };
 
+/** Where each bought thing sits in the photo of its flat, in % of width and height. */
+export const SPOT: Record<string, [number, number]> = {b010: [63.0, 67.8], b011: [63.0, 10.4], b012: [14.0, 66.6], b020: [13.0, 46.4], b021: [25.0, 78.0], b022: [75.0, 41.0], b023: [45.0, 84.0], b024: [39.0, 10.4], b030: [25.0, 70.0], b031: [50.0, 55.2], b032: [76.0, 30.8], b033: [87.0, 36.4], b040: [52.5, 68.0], b041: [32.0, 84.4], b042: [15.0, 56.0], b050: [62.0, 24.8], b051: [16.0, 78.8], b052: [29.0, 60.0], b053: [13.0, 34.4], b060: [82.0, 58.4], b061: [24.0, 62.8], b062: [44.0, 14.4], b063: [53.0, 38.4], b064: [15.0, 12.0], b070: [86.0, 41.2], b071: [40.0, 84.0], b072: [57.0, 60.8], b073: [40.0, 13.2], b080: [52.0, 74.4], b081: [84.0, 64.8], b082: [63.0, 23.4], b083: [30.0, 18.0], b084: [21.0, 56.0], b090: [30.0, 76.0], b091: [23.0, 64.4], b092: [54.0, 71.4], b093: [87.0, 80.4], b094: [82.0, 32.4], b100: [86.5, 18.8], b101: [26.0, 68.8], b102: [9.0, 40.2], b103: [11.0, 78.8], b104: [18.0, 28.4], b110: [21.0, 50.8], b111: [15.0, 12.0], b112: [51.0, 66.4], b113: [77.0, 68.4], b114: [82.0, 32.8], p01: [70, 38], p02: [22, 58], p04: [8, 62], p05: [26, 10], p06: [55, 58], c05: [12, 82], c07: [32, 46]};
+
+export const FAMILY: Record<string, string> = { 'M-01': 'czerwienie', 'M-02': 'śliwki i fiolety', 'M-03': 'róże', 'M-04': 'śliwki i fiolety', 'M-05': 'róże', 'M-06': 'czerwienie', 'M-07': 'róże', 'M-08': 'bursztyn i trawertyn', 'M-09': 'oliwki', 'M-10': 'róże', 'M-11': 'bursztyn i trawertyn' };
+export const FAMILIES: [string, string][] = [['czerwienie', '#8E2420'], ['róże', '#D99AA2'], ['śliwki i fiolety', '#5C2B48'], ['bursztyn i trawertyn', '#C8863E'], ['oliwki', '#6E6B2F']];
+
 export const TEAM = [
   { img: 's02', name: 'Ewa Marczak', role: 'Architektka, założycielka', note: 'zbiera katalogi mebli z PRL, ma ich 214' },
   { img: 's03', name: 'Igor Sowa', role: 'Projektant, meble na wymiar', note: 'rysuje stolarkę w skali 1:10' },

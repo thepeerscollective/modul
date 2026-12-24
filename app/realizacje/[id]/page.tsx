@@ -3,6 +3,7 @@ import { href, zl } from '@/lib/base';
 import { BUY, PALETTE, PROJECTS, SETS, project } from '@/lib/data';
 import { Img } from '@/components/ui';
 import Plans from '@/components/Plans';
+import RoomCollage from '@/components/RoomCollage';
 
 export function generateStaticParams() { return PROJECTS.map(p => ({ id: p.id.toLowerCase() })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> { const { id } = await params; const p = project(id); return { title: p.name, description: p.desc }; }
@@ -36,10 +37,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </section>
 
       <section className="sec" style={{ background: 'var(--paper)' }}>
-        <div className="wrap">
-          <div className="head"><h2>Tak wyglądają nasze rysunki</h2><p className="lead">Rysunki w skali 1:50, takie dostajesz w każdym zestawie. Kliknij mebel, żeby zobaczyć jego wymiary i cenę.</p></div>
-          <Plans />
-        </div>
+        <div className="wrap"><RoomCollage id={p.id} /></div>
       </section>
 
       <section className="sec">
@@ -48,6 +46,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <ul className="bought">{bought.map(([a, b, c, v, im]) => (
             <li key={a}><Img n={im} alt={a} /><span><b style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 20 }}>{a}</b><span className="grey" style={{ display: 'block', fontSize: 14.5 }}>{b}</span></span><span className="src grey" style={{ fontSize: 14.5 }}>{c}</span><span className="p">{zl(v)}</span></li>
           ))}<li><span /><b style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 20 }}>Razem meble i zabudowy</b><span className="src" /><span className="p" style={{ color: 'var(--red)', fontSize: 24 }}>{zl(sum)}</span></li></ul>
+        </div>
+      </section>
+
+      <section className="sec" style={{ background: 'var(--paper)' }}>
+        <div className="wrap">
+          <div className="head"><h2>Tak wyglądają nasze rysunki</h2><p className="lead">Rysunki w skali 1:50, takie dostajesz w każdym zestawie. Kliknij mebel, żeby zobaczyć jego wymiary i cenę.</p></div>
+          <Plans />
         </div>
       </section>
 

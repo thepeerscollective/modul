@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { href, zl } from '@/lib/base';
-import { PROJECTS, PALETTE } from '@/lib/data';
+import { FAMILIES, FAMILY, PROJECTS, PALETTE } from '@/lib/data';
 import { Img } from './ui';
 
 const F: [string, string][] = [['kawalerka', 'Kawalerki'], ['mieszkanie', '2–3 pokoje'], ['loft', 'Lofty'], ['dom', 'Domy'], ['A', 'Zestaw A'], ['B', 'Zestaw B'], ['C', 'Zestaw C']];
@@ -9,12 +9,13 @@ const AR = ['4/5', '1/1', '3/4', '5/4', '4/5', '3/4', '1/1', '4/5', '5/4', '3/4'
 /** All projects hung on the wall. Nothing is filtered until you pick. */
 export default function Projects() {
   const [f, setF] = useState<string | null>(null);
-  const ok = (p: (typeof PROJECTS)[number]) => !f || p.type === f || p.set === f;
+  const ok = (p: (typeof PROJECTS)[number]) => !f || p.type === f || p.set === f || FAMILY[p.id] === f;
   const n = PROJECTS.filter(ok).length;
   return (
     <>
       <div className="row" style={{ marginBottom: 'clamp(22px,4vh,40px)', gap: 8 }} role="group" aria-label="Filtr">
         {F.map(([k, l]) => <button key={k} className={`btn ${f === k ? 'b-or' : 'b-ln'}`} style={{ padding: '9px 16px', fontSize: 14.5 }} aria-pressed={f === k} onClick={() => setF(f === k ? null : k)}>{l}</button>)}
+        <span className="fam" role="group" aria-label="Kolor">{FAMILIES.map(([k, c]) => <button key={k} className={`famchip${f === k ? ' on' : ''}`} style={{ ['--c' as string]: c } as React.CSSProperties} aria-pressed={f === k} onClick={() => setF(f === k ? null : k)}><i aria-hidden />{k}</button>)}</span>
         <span className="hand" style={{ marginLeft: 'auto', color: 'var(--cream)' }} aria-live="polite">{f ? `pasuje ${n} z ${PROJECTS.length}` : `wszystkie ${PROJECTS.length}`}</span>
       </div>
       <div className="hang hang-all">{PROJECTS.map((p, i) => (

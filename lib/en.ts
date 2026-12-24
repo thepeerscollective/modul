@@ -44,6 +44,7 @@ export const RULES: [RegExp, any][] = [
   [/^ · (K-\d+(?:, K-\d+)*): nie wybrane \(linia przerywana\)$/, ' · $1: not selected (dashed line)'],
   [/^Kupon nr (\d{4}-\d{4}) przyjęty$/, 'Coupon no. $1 received'],
   [/^(\d+) m², szacunek$/, '$1 m², estimate'],
+  [/^(\p{Ll})(.*)$/u, (m, T) => { const c = m[1].toUpperCase() + m[2]; const t = T(c); return t === c ? m[0] : t.charAt(0).toLowerCase() + t.slice(1); }],
 ];
 
 export const DICT: Record<string, string> = {
@@ -700,4 +701,14 @@ export const DICT: Record<string, string> = {
 "stary tynk": "old plaster",
 "chrom": "chrome",
 "Kazimierz": "Kazimierz",
+"Kolaż, od którego się zaczęło": "The collage it started from",
+"Na pierwszym spotkaniu rzeczy z listy leżały na stole obok trzech próbek koloru. Przesuń suwak, a każda trafi na swoje miejsce.": "At the first meeting the things on the list lay on the table next to three paint chips. Move the slider and each one goes to its place.",
+"Od kolażu do zdjęcia mieszkania": "From the collage to the photo of the flat",
+"zdjęcie": "photo",
+"Kolor": "Colour",
+"czerwienie": "reds",
+"róże": "pinks",
+"śliwki i fiolety": "plums and violets",
+"bursztyn i trawertyn": "amber and travertine",
+"oliwki": "olives",
 };
