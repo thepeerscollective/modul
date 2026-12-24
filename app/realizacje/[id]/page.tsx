@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             ))}</div>
             <div className="row" style={{ marginTop: 24 }}><a className="btn b-ink" href={href(`/kupon/?zestaw=${p.set}&m2=${p.m2}`)}>Chcę podobne u siebie</a></div>
           </div>
-          <span className="frame" style={{ ['--ar' as string]: '4/5' } as React.CSSProperties}><Img n={p.img} alt={p.alt} eager /></span>
+          <span className="frame paint" style={{ ['--fc' as string]: PALETTE[p.id][0][1], ['--ar' as string]: '4/5' } as React.CSSProperties}><Img n={p.img} alt={p.alt} eager /></span>
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { href, zl } from '@/lib/base';
-import { PROJECTS } from '@/lib/data';
+import { PROJECTS, PALETTE } from '@/lib/data';
 import { Img } from './ui';
 
 const F: [string, string][] = [['kawalerka', 'Kawalerki'], ['mieszkanie', '2–3 pokoje'], ['loft', 'Lofty'], ['dom', 'Domy'], ['A', 'Zestaw A'], ['B', 'Zestaw B'], ['C', 'Zestaw C']];
@@ -19,7 +19,7 @@ export default function Projects() {
       </div>
       <div className="hang hang-all">{PROJECTS.map((p, i) => (
         <a key={p.id} href={href(`/realizacje/${p.id.toLowerCase()}/`)} className={ok(p) ? '' : 'off'} aria-hidden={!ok(p)} tabIndex={ok(p) ? 0 : -1} style={{ gridColumn: `span 4`, marginTop: `${[0, 48, 16, 24, 0, 56, 8, 40, 0, 32, 12][i]}px` }}>
-          <span className="frame" style={{ ['--ar' as string]: AR[i] } as React.CSSProperties}><Img n={p.img} alt={p.alt} /></span>
+          <span className="frame paint" style={{ ['--fc' as string]: PALETTE[p.id][0][1], ['--ar' as string]: AR[i] } as React.CSSProperties}><Img n={p.img} alt={p.alt} /></span>
           <span className="tag2"><b>{p.name}</b><span>{`${p.m2} m², ${p.rooms}, zestaw ${p.set}, ${zl(p.budget)}`}</span></span>
         </a>
       ))}</div>

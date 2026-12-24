@@ -98,6 +98,8 @@ h3,.h3{font-size:clamp(20px,1.7vw,26px)}
 .hang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);align-items:start}
 .frame{display:block;position:relative;padding:clamp(10px,1vw,14px);background:linear-gradient(135deg,#e4c47e,#a87f33 40%,#d9b86a 60%,#8e6a26);box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
 .frame .ph{aspect-ratio:var(--ar,4/5)}
+.frame.paint{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,.18)),var(--fc);box-shadow:0 0 0 1.5px rgba(251,244,236,.35),0 18px 30px -16px rgba(0,0,0,.6)}
+.frame.paint .ph{box-shadow:0 0 0 3px rgba(251,244,236,.55)}
 .frame .ph img{transition:transform .5s}
 .frame:hover .ph img{transform:scale(1.04)}
 .tag2{display:block;margin-top:12px;color:var(--cream)}

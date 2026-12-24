@@ -32,7 +32,7 @@ export default function Fan() {
       <div className="fan-pv" aria-live="polite">
         {p ? (
           <>
-            <span className="frame" style={{ ['--ar' as string]: '4/5' } as React.CSSProperties}><div className="ph"><img src={img(p.img)} alt={p.alt} /></div></span>
+            <span className="frame paint" style={{ ['--fc' as string]: PALETTE[p.id][0][1], ['--ar' as string]: '4/5' } as React.CSSProperties}><div className="ph"><img src={img(p.img)} alt={p.alt} /></div></span>
             <p className="hand">{PALETTE[p.id].map(c => c[0]).join(', ')}</p>
             <b className="fan-n">{p.name}</b>
             <span className="grey">{`${p.m2} m², zestaw ${p.set}, ${zl(p.budget)}`}</span>

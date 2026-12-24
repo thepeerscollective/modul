@@ -1,6 +1,6 @@
 import Fan from '@/components/Fan';
 import { href, zl } from '@/lib/base';
-import { PROJECTS, SETS, SET_INCL } from '@/lib/data';
+import { PROJECTS, SETS, SET_INCL, PALETTE } from '@/lib/data';
 import Moodboard from '@/components/Moodboard';
 import Configurator from '@/components/Configurator';
 import Coupon from '@/components/Coupon';
@@ -34,7 +34,7 @@ export default function Home() {
             const p = PROJECTS.find(x => x.id === id)!;
             return (
               <a key={id} href={href(`/realizacje/${id.toLowerCase()}/`)} style={{ gridColumn: col, marginTop: mt }}>
-                <span className="frame" style={{ ['--ar' as string]: ar } as React.CSSProperties}><Img n={p.img} alt={p.alt} /></span>
+                <span className="frame paint" style={{ ['--fc' as string]: PALETTE[id][0][1], ['--ar' as string]: ar } as React.CSSProperties}><Img n={p.img} alt={p.alt} /></span>
                 <span className="tag2"><b>{p.name}</b><span>{`${p.m2} m², zestaw ${p.set}, ${zl(p.budget)}`}</span></span>
               </a>
             );
