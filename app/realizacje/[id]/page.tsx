@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { href, zl } from '@/lib/base';
-import { BUY, PROJECTS, SETS, project } from '@/lib/data';
+import { BUY, PALETTE, PROJECTS, SETS, project } from '@/lib/data';
 import { Img } from '@/components/ui';
 import Plans from '@/components/Plans';
 
@@ -26,6 +26,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <dt>Zestaw</dt><dd>{`${set.l}, ${set.name.toLowerCase()}`}</dd><dt>Budżet</dt><dd>{zl(p.budget)}</dd>
               <dt>Czas</dt><dd>{`${p.weeks} tygodni`}</dd><dt>Rok</dt><dd>{p.year}</dd>
             </dl>
+            <div className="pchips" aria-label="Kolory tego mieszkania">{PALETTE[p.id].map(([n, h], i) => (
+              <span key={n} className="pchip" style={{ ['--c' as string]: h, ['--r' as string]: ['-3deg', '2deg', '-1deg'][i] } as React.CSSProperties}><i /><b>{n}</b></span>
+            ))}</div>
             <div className="row" style={{ marginTop: 24 }}><a className="btn b-ink" href={href(`/kupon/?zestaw=${p.set}&m2=${p.m2}`)}>Chcę podobne u siebie</a></div>
           </div>
           <span className="frame" style={{ ['--ar' as string]: '4/5' } as React.CSSProperties}><Img n={p.img} alt={p.alt} eager /></span>
@@ -34,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
       <section className="sec" style={{ background: 'var(--paper)' }}>
         <div className="wrap">
-          <div className="head"><h2>Trzy pokoje na rysunkach</h2><p className="lead">Rysunki w skali 1:50. Kliknij mebel, żeby zobaczyć jego wymiary i cenę.</p></div>
+          <div className="head"><h2>Tak wyglądają nasze rysunki</h2><p className="lead">Rysunki w skali 1:50, takie dostajesz w każdym zestawie. Kliknij mebel, żeby zobaczyć jego wymiary i cenę.</p></div>
           <Plans />
         </div>
       </section>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { TEAM } from '@/lib/data';
 import { Img } from '@/components/ui';
 export const metadata: Metadata = { title: 'Pracownia', description: 'Cztery osoby w dawnym zakładzie introligatorskim na Podgórzu.' };
-const RULES: [string, string][] = [['Rysunek, który rozumiesz', 'Nie dostaniesz planu, którego nie umiesz przeczytać. Dlatego rysujemy kredkami.'], ['Budżet przed rysunkiem', 'Ustalamy go na pierwszym spotkaniu i się go trzymamy.'], ['Jeden mebel z duszą', 'Wolimy jeden dobry fotel z 1962 niż pięć nowych.'], ['Ludzie stąd', 'Stolarze, tapicerzy i ekipy z Krakowa i okolic.']];
+const RULES: [string, string][] = [['Rysunek, który rozumiesz', 'Nie dostaniesz planu, którego nie umiesz przeczytać. Dlatego rysujemy kredkami.'], ['Budżet przed rysunkiem', 'Ustalamy go na pierwszym spotkaniu i się go trzymamy.'], ['Jeden mebel z duszą', 'Wolimy jeden dobry fotel z 1962 roku niż pięć nowych.'], ['Ludzie stąd', 'Stolarze, tapicerzy i ekipy z Krakowa i okolic.']];
 const ROT = ['-2deg', '1.5deg', '-1deg', '2.5deg'];
 export default function Page() {
   return (

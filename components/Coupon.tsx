@@ -17,7 +17,7 @@ export default function Coupon({ compact = false }: { compact?: boolean }) {
     <div className="coupon" style={{ textAlign: 'center' }}>
       <p className="hand">{`kupon nr ${no} przyjęty`}</p>
       <h2 style={{ margin: '12px 0' }}>Dziękujemy, zadzwonimy w ciągu doby</h2>
-      <p className="lead" style={{ margin: '0 auto' }}>{set !== null && m2 ? `Zestaw ${SETS[set].l}, ${m2} m², szacunek ${zl(est)}. ` : ''}Pierwsza rozmowa trwa 20 minut i nic nie kosztuje. Na spotkanie przynieś coś, co lubisz: tkaninę, zdjęcie, kubek.</p>
+      <p className="lead" style={{ margin: '0 auto' }}>{set !== null && m2 ? `Zestaw ${SETS[set].l}, ${m2} m², szacowany koszt ${zl(est)}. ` : ''}Pierwsza rozmowa trwa 20 minut i nic nie kosztuje. Na spotkanie przynieś coś, co lubisz: tkaninę, zdjęcie, kubek.</p>
     </div>
   );
   return (
@@ -43,7 +43,7 @@ export default function Coupon({ compact = false }: { compact?: boolean }) {
         <div className="fld"><label htmlFor="cw">Co Ci przeszkadza w mieszkaniu? (opcjonalnie)</label><textarea id="cw" rows={3} placeholder="np. „Za mało miejsca na książki i rowery, kuchnia jest ciemna”" /></div>
       </>}
       <div className="row est" style={{ justifyContent: 'space-between', borderTop: '1px solid var(--ink)', paddingTop: 14 }}>
-        <div>{set !== null && m2 ? <><span className="grey">{`Szacunek dla zestawu ${SETS[set].l}, ${m2} m²:`}</span><br /><b aria-live="polite">{zl(est)}</b></> : <><span className="grey">Szacunek</span><br /><b aria-live="polite" style={{ opacity: .3 }}>0 zł</b><br /><span className="grey" style={{ fontSize: 13 }}>zaznacz zestaw i wpisz metraż</span></>}</div>
+        <div>{set !== null && m2 ? <><span className="grey">{`Szacowany koszt, zestaw ${SETS[set].l}, ${m2} m²:`}</span><br /><b aria-live="polite">{zl(est)}</b></> : <><span className="grey">Szacowany koszt</span><br /><b aria-live="polite" style={{ opacity: .3 }}>0 zł</b><br /><span className="grey" style={{ fontSize: 13 }}>zaznacz zestaw i wpisz metraż</span></>}</div>
         <div style={{ textAlign: 'right' }}><button className="btn b-ink" type="submit">Wyślij kupon</button><p className="grey" style={{ fontSize: 12.5, marginTop: 8 }}>Wysyłając, zgadzasz się na kontakt w sprawie zamówienia.</p></div>
       </div>
     </form>

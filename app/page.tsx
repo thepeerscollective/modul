@@ -1,3 +1,4 @@
+import Fan from '@/components/Fan';
 import { href, zl } from '@/lib/base';
 import { PROJECTS, SETS, SET_INCL } from '@/lib/data';
 import Moodboard from '@/components/Moodboard';
@@ -42,6 +43,12 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sec" style={{ background: 'var(--paper)' }}>
+        <div className="wrap">
+          <div className="head"><h2>Każde mieszkanie ma swój kolor</h2><p className="lead">Wachlarz próbek jak w sklepie z farbami, tylko że każdy pasek to jedno mieszkanie. Kolor nazywamy na pierwszym spotkaniu, zanim powstanie rysunek.</p></div>
+          <Fan />
+        </div>
+      </section>
       <section className="sec">
         <div className="wrap">
           <div className="head"><h2>Trzy zestawy, cena za metr</h2><p className="lead">Każdy zestaw zaczyna się od kolażu. Różnią się tym, ile robimy za Ciebie potem.</p></div>
